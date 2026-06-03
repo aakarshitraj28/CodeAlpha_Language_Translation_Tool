@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Translang AI Translator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Translang AI home">
+          <span class="brand-mark">T</span>
+          <span>
+            <strong>Translang AI</strong>
+            <small>Translation Studio</small>
+          </span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Fast, polished, practical</span>
+          <h1>Translate text with a workspace made for focus.</h1>
+          <p>
+            Pick languages, translate instantly, copy results, or listen aloud
+            without leaving the page.
+          </p>
+        </div>
+
+        <div class="stat-strip" aria-label="Translator highlights">
+          <div>
+            <strong>30+</strong>
+            <span>Languages</span>
+          </div>
+          <div>
+            <strong>1 click</strong>
+            <span>Copy</span>
+          </div>
+          <div>
+            <strong>Voice</strong>
+            <span>Text to speech</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="provider-grid" aria-label="Translation provider">
+        <article class="provider-card is-selected" data-provider-card="libre">
+          <div class="provider-heading">
+            <span class="provider-badge free">Free section</span>
+            <label class="provider-choice">
+              <input type="radio" name="provider" value="libre" checked />
+              <span>Use LibreTranslate</span>
+            </label>
+          </div>
+          <p>Open-source translation using a free public LibreTranslate mirror.</p>
+        </article>
+
+        <article class="provider-card" data-provider-card="microsoft">
+          <div class="provider-heading">
+            <span class="provider-badge paid">Paid section</span>
+            <label class="provider-choice">
+              <input type="radio" name="provider" value="microsoft" />
+              <span>Use Microsoft Translator</span>
+            </label>
+          </div>
+          <div class="paid-settings">
+            <label>
+              <span>Microsoft Translator key</span>
+              <input
+                id="apiKeyInput"
+                type="password"
+                placeholder="Paste your Azure Translator key"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              <span>Azure region</span>
+              <input
+                id="regionInput"
+                type="text"
+                placeholder="Example: centralindia"
+                autocomplete="off"
+              />
+            </label>
+            <button class="ghost-button" id="saveApiKey" type="button">Save key</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="translator" aria-label="Language translator">
+        <form class="language-row" id="translationForm">
+          <label>
+            <span>Source language</span>
+            <select id="sourceLang" aria-label="Source language"></select>
+          </label>
+
+          <button class="swap-button" id="swapLanguages" type="button" aria-label="Swap languages">
+            ⇄
+          </button>
+
+          <label>
+            <span>Target language</span>
+            <select id="targetLang" aria-label="Target language"></select>
+          </label>
+        </form>
+
+        <div class="panels">
+          <article class="panel input-panel">
+            <div class="panel-head">
+              <h2>Original</h2>
+              <button class="ghost-button" id="clearInput" type="button">Clear</button>
+            </div>
+            <textarea
+              id="sourceText"
+              maxlength="5000"
+              placeholder="Type or paste text to translate..."
+              spellcheck="true"
+            ></textarea>
+            <div class="panel-foot">
+              <span id="charCount">0 / 5000</span>
+              <button class="primary-button" id="translateButton" type="button">
+                <span class="button-spinner" aria-hidden="true"></span>
+                <span>Translate</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel output-panel">
+            <div class="panel-head">
+              <h2>Translation</h2>
+              <div class="tool-cluster">
+                <button class="icon-button" id="speakButton" type="button" aria-label="Read translation aloud">
+                  ♫
+                </button>
+                <button class="icon-button" id="copyButton" type="button" aria-label="Copy translation">
+                  ⧉
+                </button>
+              </div>
+            </div>
+            <div class="translated-text" id="translatedText" aria-live="polite">
+              Your translated text will appear here.
+            </div>
+            <p class="status-line" id="statusLine">Ready when you are.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
